@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Summits of the World</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏔️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens: 60 glacier / 30 navy / 10 lemon ===== */
+:root{--glacier-blue:#62A7EA;--navy:#0C1B46;--lemon:#F2EA1E;--w:#fff;--hair:rgba(255,255,255,.55);--disp:'Anton','Oswald',Impact,sans-serif;--body:'Plus Jakarta Sans',Inter,system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:light}}
+:root[data-theme="dark"]{color-scheme:light}
+*,*::before,*::after{box-sizing:inherit;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--navy)}
+body{font-family:var(--body);background:var(--glacier-blue);color:var(--navy);line-height:1.55;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:.95;text-transform:uppercase}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;background:var(--lemon);color:var(--navy);font-weight:800;padding:13px 24px;border:2px solid var(--navy);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--navy)}
+.btn.ghost{background:transparent;color:var(--w);border-color:var(--w)}
+.btn.ghost:hover{box-shadow:5px 5px 0 var(--lemon)}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--navy);color:var(--w);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--hair)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--disp);font-size:1.4rem;text-decoration:none;letter-spacing:.04em}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;font-weight:600;font-size:.92rem;padding:4px 0;border-bottom:2px solid transparent}
+.links a:hover{border-color:var(--lemon);color:var(--lemon)}
+.wishbtn{background:var(--lemon);color:var(--navy);font-weight:800;padding:8px 14px}
+.wishbtn b{background:var(--navy);color:var(--lemon);border-radius:20px;padding:1px 8px;margin-left:6px}
+.burger{display:none;color:var(--w);font-size:1.7rem}
+/* hero */
+.hero{position:relative;min-height:100vh;padding-top:90px;overflow:hidden;background:linear-gradient(var(--glacier-blue) 0 55%,#8cc0f0);display:flex;flex-direction:column;justify-content:space-between}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.layers{position:absolute;inset:0;z-index:1}
+.layers svg{position:absolute;left:-5%;bottom:0;width:110%;height:70%;transition:transform .25s ease-out}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(3.6rem,14vw,12rem);color:var(--navy);letter-spacing:-.01em;margin-top:5vh}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l span{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.12s + .2s)}
+.hero h1 .l:nth-child(2){color:var(--w);-webkit-text-stroke:0;margin-left:6vw}
+.hero h1 .hl span{background:var(--lemon);color:var(--navy);padding:0 .12em}
+@keyframes up{to{transform:none}}
+.hero p{max-width:480px;font-weight:600;margin:20px 0 26px;font-size:1.05rem}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.tele{position:relative;z-index:4;background:var(--navy);color:var(--w)}
+.tele .wrap{display:flex;gap:18px;align-items:center;padding-top:12px;padding-bottom:12px;font-size:.85rem;font-weight:600}
+.bar{flex:1;height:8px;background:rgba(255,255,255,.2)}
+.bar i{display:block;height:100%;width:0;background:var(--lemon);transition:width 2.5s cubic-bezier(.2,.8,.2,1)}
+.tele em{font-style:normal;color:var(--lemon);font-family:var(--disp);font-size:1.3rem;min-width:110px;text-align:right}
+.marq{background:var(--lemon);color:var(--navy);overflow:hidden;white-space:nowrap;border-block:2px solid var(--navy);position:relative;z-index:4}
+.marq div{display:inline-block;animation:mq 28s linear infinite;font-family:var(--disp);font-size:1.3rem;padding:8px 0;letter-spacing:.05em}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:90px 0}
+.dark{background:var(--navy);color:var(--w)}
+.sec-h{font-size:clamp(2.6rem,8vw,6rem);margin-bottom:12px}
+.sub{max-width:560px;margin-bottom:30px;font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+.tab{border:2px solid var(--navy);padding:9px 18px;font-weight:800;transition:.2s}
+.tab:hover{background:var(--w)}
+.tab.on{background:var(--navy);color:var(--lemon)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.card{background:var(--navy);color:var(--w);padding:24px;border:1px solid var(--w);display:flex;flex-direction:column;gap:10px;transition:opacity .35s,transform .35s}
+.card.hide{opacity:0;transform:scale(.92);pointer-events:none;position:absolute;visibility:hidden}
+.card h3{font-size:2.2rem}
+.card .c{color:var(--glacier-blue);font-weight:600;font-size:.9rem}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.88rem;border-top:1px solid var(--hair);padding-top:10px}
+.card dt{opacity:.7}.card dd{font-weight:600;margin:0}
+.badge{background:var(--lemon);color:var(--navy);font-weight:800;padding:2px 9px;display:inline-block}
+.card .btn{margin-top:auto;text-align:center}
+/* visualizer */
+.viz{position:relative;height:380px;display:flex;align-items:flex-end;gap:2%;border-bottom:2px solid var(--w);margin-top:24px}
+.dz{position:absolute;left:0;right:0;bottom:90.4%;border-top:2px dashed var(--lemon);color:var(--lemon);font-size:.75rem;font-weight:800}
+.pk{flex:1;position:relative;height:100%;display:flex;align-items:flex-end}
+.pk i{display:block;width:100%;background:var(--glacier-blue);clip-path:polygon(50% 0,100% 100%,0 100%);transition:.35s}
+.pk:hover i{background:var(--w)}.pk.on i{background:var(--lemon)}
+.pk span{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);font-size:.7rem;font-weight:800;white-space:nowrap}
+.info{margin-top:50px;border:1px solid var(--w);padding:24px;display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:18px;align-items:center}
+.info h3{font-size:2.4rem}.info b{display:block;font-family:var(--disp);font-size:1.7rem;color:var(--lemon);font-weight:400}
+.info small{opacity:.75}
+/* geology */
+.gtabs .tab{border-color:var(--navy)}
+.gpane{background:var(--navy);color:var(--w);padding:30px;min-height:200px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.gpane h3{font-size:2.4rem;color:var(--lemon);grid-column:1/-1}
+.zones{display:grid;gap:6px}
+.zones div{padding:8px 12px;border-left:6px solid var(--lemon);background:rgba(255,255,255,.08);font-size:.9rem}
+.acc{margin-top:40px;border-top:2px solid var(--navy)}
+.acc button{width:100%;text-align:left;font-weight:800;padding:16px 0;border-bottom:1px solid var(--navy);display:flex;justify-content:space-between}
+.acc div{max-height:0;overflow:hidden;transition:max-height .4s}
+.acc div.o{max-height:200px;padding:10px 0}
+.log{display:grid;gap:0;margin-top:30px}
+.log div{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--hair)}
+.log b{font-family:var(--disp);font-size:2rem;color:var(--lemon);font-weight:400}
+footer{background:var(--navy);color:var(--w);padding:50px 0 30px;border-top:4px solid var(--lemon)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
+footer button{display:block;padding:3px 0;opacity:.85}footer button:hover{color:var(--lemon);opacity:1}
+/* modal + drawer */
+.ov{position:fixed;inset:0;background:rgba(12,27,70,.8);z-index:80;display:none;justify-content:flex-end}
+.ov.show{display:flex}
+.panel{background:var(--navy);color:var(--w);width:min(760px,100%);height:100%;overflow:auto;padding:28px 24px calc(28px + env(safe-area-inset-bottom,0px));animation:sl .35s cubic-bezier(.2,.8,.2,1);border-left:2px solid var(--lemon)}
+@keyframes sl{from{transform:translateX(60px);opacity:0}}
+.panel h2{font-size:clamp(2.6rem,7vw,4.6rem)}
+.x{float:right;font-size:1.6rem;color:var(--lemon);padding:0 6px}
+.pc{border:1px solid var(--hair);padding:18px;margin:14px 0;display:grid;gap:8px}
+.pc h3{font-size:1.9rem}
+.pc table{width:100%;font-size:.86rem;border-collapse:collapse}
+.pc td{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.2)}.pc td:first-child{opacity:.7;width:38%}
+.sv{justify-self:start;border:2px solid var(--lemon);color:var(--lemon);padding:6px 14px;font-weight:800}
+.sv:hover,.sv.on{background:var(--lemon);color:var(--navy)}
+.nx{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.wl{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--hair);padding:12px 0}
+.top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:46px;height:46px;background:var(--lemon);color:var(--navy);font-weight:800;border:2px solid var(--navy);display:none}
+.top.show{display:block}
+@media(max-width:820px){
+.burger{display:block}
+.links{position:fixed;top:calc(60px + env(safe-area-inset-top,0px));left:0;right:0;background:var(--navy);flex-direction:column;padding:20px;gap:16px;display:none;border-bottom:2px solid var(--lemon)}
+.links.open{display:flex}
+.info,.gpane{grid-template-columns:1fr 1fr}.info h3{grid-column:1/-1}
+.viz{height:300px}.pk span{font-size:.55rem;transform:translateX(-50%) rotate(-40deg);transform-origin:top left;left:50%}
+.log div{grid-template-columns:80px 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav">
+<a class="logo" href="#top" id="top-logo">SUMMITS/WORLD</a>
+<div class="links" id="links">
+<a href="#ranges">Ranges</a><a href="#peaks-visualizer">Peak Scale</a><a href="#geology">Geology</a><a href="#expedition-log">Expedition Log</a>
+<button class="wishbtn" id="wishOpen">My Expedition List<b id="cnt">0</b></button>
+</div>
+<button class="burger" id="burger" aria-label="Open menu">☰</button>
+</div></nav>
+
+<header class="hero" id="top">
+<div class="layers" id="layers">
+<svg viewBox="0 0 1200 500" preserveAspectRatio="none" data-d="10"><path fill="#fff" fill-opacity=".45" d="M0 330 L120 210 L210 280 L330 140 L450 270 L560 180 L700 300 L830 150 L960 260 L1080 190 L1200 280 V500 H0Z"/></svg>
+<svg viewBox="0 0 1200 500" preserveAspectRatio="none" data-d="22"><path fill="#2b5a9a" d="M0 380 L90 300 L200 360 L340 230 L430 320 L570 200 L690 340 L800 260 L940 350 L1060 240 L1200 340 V500 H0Z"/><path fill="#fff" d="M340 230 L310 262 L335 255 L350 272 L372 255 L395 275 L430 320 L390 262Z M570 200 L540 240 L565 232 L580 250 L605 235 L640 275 L600 225Z"/></svg>
+<svg viewBox="0 0 1200 500" preserveAspectRatio="none" data-d="40"><path fill="var(--navy)" d="M0 450 L150 340 L260 410 L400 300 L520 420 L650 330 L780 430 L920 320 L1050 420 L1200 350 V500 H0Z"/></svg>
+</div>
+<canvas id="snow"></canvas>
+<div class="wrap">
+<h1 aria-label="Summits of the world"><span class="l" style="--i:0"><span style="--i:0">Summits</span></span><span class="l"><span style="--i:1">of the</span></span><span class="l hl"><span style="--i:2">World</span></span></h1>
+<p>Six great ranges, twenty-one famous peaks, one scale. Pick a range, read the numbers, and build your own expedition list.</p>
+<div class="ctas"><a class="btn" href="#ranges">Explore the ranges</a><a class="btn ghost" href="#peaks-visualizer">Compare peak heights</a></div>
+</div>
+<div style="position:relative;z-index:4">
+<div class="tele"><div class="wrap"><span>ELEVATION TELEMETRY</span><div class="bar"><i id="tb"></i></div><em id="te">0 M</em></div></div>
+<div class="marq"><div id="mq"></div></div>
+</div>
+</header>
+
+<section id="ranges"><div class="wrap">
+<h2 class="sec-h">World ranges</h2>
+<p class="sub">Filter by region or by the 8,000-metre club, then open a range for its most famous peaks.</p>
+<div class="tabs" id="ftabs"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="peaks-visualizer" class="dark"><div class="wrap">
+<h2 class="sec-h">Peak comparison</h2>
+<p class="sub">Heights drawn to one scale. Select a peak to see it up against the Death Zone line.</p>
+<div class="viz" id="viz"><div class="dz">DEATH ZONE 8,000 M</div></div>
+<div class="info" id="info"></div>
+</div></section>
+
+<section id="geology"><div class="wrap">
+<h2 class="sec-h">Geology &amp; climbing</h2>
+<p class="sub">How mountains form, how the air changes as you climb, and the firsts that changed climbing.</p>
+<div class="tabs gtabs" id="gtabs"></div>
+<div class="gpane" id="gpane"></div>
+<div class="acc" id="acc"></div>
+</div></section>
+
+<section id="expedition-log" class="dark"><div class="wrap">
+<h2 class="sec-h">Expedition log</h2>
+<div class="log" id="log"></div>
+</div></section>
+
+<footer><div class="wrap">
+<div><div class="logo">SUMMITS/WORLD</div><p style="opacity:.7;max-width:300px;margin-top:8px">Mountain ranges and peaks, to scale.</p></div>
+<div><b>Open a range</b><div id="fl"></div></div>
+<div><b>Jump to</b><a href="#ranges" style="display:block">Ranges</a><a href="#geology" style="display:block">Geology</a><button id="fw">My Expedition List</button><button id="ft">Back to top</button></div>
+</div></footer>
+<button class="top" id="topbtn" aria-label="Back to top">↑</button>
+
+<div class="ov" id="mov"><div class="panel" id="mp" role="dialog" aria-modal="true"></div></div>
+<div class="ov" id="wov"><div class="panel" id="wp" role="dialog" aria-modal="true"></div></div>
+
+<script>
+"use strict";
+/* ===== Data ===== */
+// peak: [name, metres, coordinates, first ascent, difficulty, fact]
+const R=[
+{id:'himalayas',n:'The Himalayas',c:'Asia · Nepal, India, Bhutan, China, Pakistan',t:'asia giants',len:2400,pk:'Mount Everest',m:8849,age:'About 50 million years · continental collision of India and Eurasia',o:'The Himalayas hold ten of the fourteen 8,000-metre peaks. India is still pushing under Tibet, lifting the range by a few millimetres each year.',p:[
+['Mount Everest',8849,'27.9881° N, 86.9250° E','1953 · Edmund Hillary & Tenzing Norgay','Extreme','Highest point above sea level on Earth.'],
+['Kangchenjunga',8586,'27.7025° N, 88.1475° E','1955 · Joe Brown & George Band','Extreme','Third highest. The first climbers stopped just short of the summit out of respect for local belief.'],
+['Lhotse',8516,'27.9617° N, 86.9333° E','1956 · Ernst Reiss & Fritz Luchsinger','Extreme','Shares the South Col with Everest; its face is among the steepest in the world.'],
+['Annapurna I',8091,'28.5961° N, 83.8203° E','1950 · Maurice Herzog & Louis Lachenal','Extreme','First 8,000-metre peak ever climbed, and one of the deadliest.']]},
+{id:'karakoram',n:'The Karakoram',c:'Asia · Pakistan, China, India',t:'asia giants',len:500,pk:'K2',m:8611,age:'About 50 million years · collision belt, heavily glaciated',o:'Home to K2 and some of the longest glaciers outside the poles, including Siachen and Baltoro. Steep, cold and remote.',p:[
+['K2',8611,'35.8825° N, 76.5133° E','1954 · Lino Lacedelli & Achille Compagnoni','Extreme','Second highest, with a far steeper reputation than Everest.'],
+['Gasherbrum I',8080,'35.7244° N, 76.6958° E','1958 · Andy Kauffman & Pete Schoening','Extreme','Also called Hidden Peak, 11th highest on Earth.'],
+['Broad Peak',8051,'35.8111° N, 76.5653° E','1957 · Wintersteller, Schmuck, Diemberger & Buhl','Very hard','Its summit ridge is over a kilometre long.'],
+['Gasherbrum II',8035,'35.7583° N, 76.6528° E','1956 · Moravec, Larch & Willenpart','Very hard','Often chosen as a first 8,000-metre peak.']]},
+{id:'andes',n:'The Andes',c:'Americas · Venezuela to Argentina and Chile',t:'americas',len:7000,pk:'Aconcagua',m:6961,age:'25–50 million years · oceanic plate subduction',o:'The longest continental range on Earth. It rises where the Nazca Plate dives beneath South America, giving the region its volcanoes and earthquakes.',p:[
+['Aconcagua',6961,'32.6532° S, 70.0109° W','1897 · Matthias Zurbriggen','Hard','Highest peak outside Asia.'],
+['Ojos del Salado',6893,'27.1094° S, 68.5414° W','1937 · Jan Alfred Szczepański & Justyn Wojsznis','Moderate','Highest active volcano on Earth.'],
+['Huascarán',6768,'9.1219° S, 77.6044° W','1932 · German-Austrian expedition','Hard','Highest peak in Peru and the tropics.'],
+['Chimborazo',6263,'1.4692° S, 78.8175° W','1880 · Edward Whymper','Hard','Its summit is the point farthest from Earth’s centre.']]},
+{id:'alps',n:'The Alps',c:'Europe · France, Italy, Switzerland, Austria, Germany',t:'europe',len:1200,pk:'Mont Blanc',m:4807,age:'About 65 to 35 million years · Africa–Europe collision',o:'The cradle of mountaineering. Alpine climbing began here with the first Mont Blanc ascent in 1786.',p:[
+['Mont Blanc',4807,'45.8326° N, 6.8652° E','1786 · Jacques Balmat & Michel-Gabriel Paccard','Moderate','Highest peak in the Alps and western Europe.'],
+['Dufourspitze',4634,'45.9369° N, 7.8669° E','1855 · Smyth brothers, Hudson and others','Moderate','Highest point in Switzerland, on Monte Rosa.'],
+['Matterhorn',4478,'45.9763° N, 7.6586° E','1865 · Edward Whymper’s party','Hard','Four steep faces; four of the seven climbers died on the descent from the first ascent.'],
+['Eiger',3967,'46.5776° N, 8.0053° E','1858 · Charles Barrington','Very hard','Its 1,800 m north face is famous in climbing history.']]},
+{id:'rockies',n:'The Rocky Mountains',c:'Americas · Canada and United States',t:'americas',len:4800,pk:'Mount Elbert',m:4401,age:'About 80 to 55 million years · Laramide orogeny',o:'Stretching from British Columbia to New Mexico, the Rockies split the continent’s rivers between the Pacific, Atlantic and Arctic.',p:[
+['Mount Elbert',4401,'39.1178° N, 106.4454° W','1874 · Hayden Survey (long used earlier by Native peoples)','Easy','Highest summit of the Rockies.'],
+['Longs Peak',4346,'40.2549° N, 105.6159° W','1868 · John Wesley Powell','Moderate','Landmark of Rocky Mountain National Park.'],
+['Grand Teton',4199,'43.7410° N, 110.8026° W','1898 · Spalding party (1872 claim is disputed)','Hard','Rises abruptly from the Jackson Hole valley.'],
+['Mount Robson',3954,'53.1103° N, 119.1569° W','1913 · Conrad Kain, Albert MacCarthy & William Foster','Very hard','Highest peak in the Canadian Rockies.']]},
+{id:'alaska',n:'The Alaska Range',c:'Americas · Alaska, United States',t:'americas',len:650,pk:'Denali',m:6190,age:'Cenozoic · terrane accretion and ongoing uplift',o:'A cold arc of granite and ice. Denali’s base-to-summit rise of about 5,500 m is among the greatest on land.',p:[
+['Denali',6190,'63.0692° N, 151.0070° W','1913 · Hudson Stuck, Harry Karstens, Walter Harper & Robert Tatum','Very hard','Highest peak in North America. Winter temperatures drop below −40°.'],
+['Mount Foraker',5304,'62.9604° N, 151.3987° W','1934 · Charles Houston, T. Graham Brown & Chychele Waterston','Very hard','Denali’s big neighbour, about 22 km away.'],
+['Mount Hunter',4442,'62.9514° N, 151.0872° W','1954 · Fred Beckey, Henry Meybohm & Heinrich Harrer','Extreme','Known as Denali’s ‘little brother’ and a technical test.']]}
+];
+// visual comparison: name, metres, first ascent, prominence m
+const V=[['Everest',8849,'1953',8849],['K2',8611,'1954',4020],['Kangchenjunga',8586,'1955',3922],['Denali',6190,'1913',6144],['Aconcagua',6961,'1897',6961],['Kilimanjaro',5895,'1889',5885],['Mont Blanc',4807,'1786',4695],['Matterhorn',4478,'1865',1042]];
+const G=[
+['Tectonic formation','Mountains rise where plates meet.','Collision belts such as the Himalayas and Alps form when continents crush together. Subduction ranges such as the Andes form when ocean crust sinks beneath a continent. Erosion by ice and rivers carves the peaks we see.',['Collision: Himalayas, Alps, Karakoram','Subduction: Andes, Cascades','Uplift plus erosion shapes the summits']],
+['Alpine climate zones','Each 1,000 m up changes the air.','Temperature falls roughly 6.5°C per 1,000 m. Air pressure at Everest’s summit is about a third of sea level, so every breath carries far less oxygen.',['Foothills: forest and farmland','Treeline: about 3,000 to 4,000 m','Nival zone: permanent snow and ice','Death Zone: above 8,000 m']],
+['Mountaineering milestones','Each first changed what was thought possible.','Climbing grew from scientific curiosity in the Alps to national expeditions in the Himalaya, then to small teams climbing without bottled oxygen.',['1786 Mont Blanc','1953 Everest','1978 Everest without oxygen','2021 K2 in winter']]];
+const A=[['Why are the Himalayas still growing?','India moves north about 4 to 5 cm a year, and the collision keeps lifting the range by millimetres, even as erosion wears it down.'],['What is the Death Zone?','Above about 8,000 m the oxygen level cannot sustain human life for long, so climbers acclimatise first and limit time at altitude.'],['How is a peak’s prominence measured?','It is the height of a summit above the lowest contour line that connects it to a higher peak.']];
+const L=[['1786','Jacques Balmat and Michel-Gabriel Paccard climb Mont Blanc, starting alpine climbing.'],['1865','Whymper’s team summits the Matterhorn; a rope breaks on the descent.'],['1953','Hillary and Tenzing reach the top of Everest.'],['1954','Italian climbers Lacedelli and Compagnoni summit K2.'],['1978','Messner and Habeler climb Everest without supplementary oxygen.'],['2021','A ten-man Nepali team makes the first winter ascent of K2.']];
+
+/* ===== Helpers & state ===== */
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const f=n=>n.toLocaleString('en-US'),ft=m=>f(Math.round(m*3.28084));
+let wish=[],cur=0;
+try{wish=JSON.parse(localStorage.getItem('wish')||'[]')}catch(e){wish=[]}
+const save=()=>{try{localStorage.setItem('wish',JSON.stringify(wish))}catch(e){}};
+const has=n=>wish.some(w=>w.n===n);
+function toggle(n,m,r){has(n)?wish=wish.filter(w=>w.n!==n):wish.push({n,m,r});save();sync()}
+function sync(){$('#cnt').textContent=wish.length;$$('.sv').forEach(b=>{const on=has(b.dataset.n);b.classList.toggle('on',on);b.textContent=on?'✓ On my list':'+ Add to my list'});drawWish()}
+
+/* ===== Hero: marquee, telemetry, parallax, snow ===== */
+const mqT=V.slice(0,5).concat([['Mont Blanc',4807]]).map(v=>`${f(v[1])}M ${v[0].toUpperCase()}`).join(' • ')+' • ';
+$('#mq').textContent=mqT.repeat(2);$('#mq').innerHTML=(mqT+' ').repeat(2).replace(/•/g,'•');
+setTimeout(()=>{$('#tb').style.width='100%';let t0=performance.now();(function s(t){const p=Math.min((t-t0)/2500,1),e=1-Math.pow(1-p,3);$('#te').textContent=f(Math.round(8849*e))+' M';if(p<1)requestAnimationFrame(s)})(t0)},500);
+const lay=$$('#layers svg');
+let mx=0,sy=0;const par=()=>lay.forEach(s=>{const d=+s.dataset.d;s.style.transform=`translate(${mx*d}px,${sy*d*.35}px)`});
+addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5)*-1;par()});
+addEventListener('scroll',()=>{sy=Math.min(scrollY,700)/10;par();$('#topbtn').classList.toggle('show',scrollY>600)},{passive:true});
+(function snow(){const c=$('#snow'),x=c.getContext('2d');let w,h,p=[];const rs=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight};rs();addEventListener('resize',rs);
+for(let i=0;i<90;i++)p.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.4+.6,s:Math.random()*.8+.3,d:Math.random()*Math.PI*2});
+(function d(){x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.85)';p.forEach(q=>{q.y+=q.s;q.d+=.01;q.x+=Math.sin(q.d)*.5;if(q.y>h){q.y=-5;q.x=Math.random()*w}x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill()});requestAnimationFrame(d)})()})();
+
+/* ===== Range grid & filters ===== */
+const F=[['all','All Ranges'],['asia','Asia'],['americas','Americas'],['europe','Europe'],['giants','8,000m+ Giants']];
+$('#ftabs').innerHTML=F.map((t,i)=>`<button class="tab${i?'':' on'}" data-f="${t[0]}">${t[1]}</button>`).join('');
+$('#grid').innerHTML=R.map((r,i)=>`<article class="card" data-t="${r.t}"><span class="badge" style="align-self:flex-start">${f(r.m)} m</span><h3>${r.n}</h3><div class="c">${r.c}</div><dl><dt>Length</dt><dd>${f(r.len)} km</dd><dt>Highest peak</dt><dd>${r.pk}</dd><dt>Elevation</dt><dd>${f(r.m)} m / ${ft(r.m)} ft</dd><dt>Age &amp; type</dt><dd>${r.age}</dd></dl><button class="btn" data-open="${i}">Explore Range &amp; Peaks</button></article>`).join('');
+$('#ftabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;$$('#ftabs .tab').forEach(x=>x.classList.toggle('on',x===b));$$('#grid .card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&!c.dataset.t.includes(b.dataset.f)))};
+
+/* ===== Peak visualizer ===== */
+$('#viz').insertAdjacentHTML('beforeend',V.map((v,i)=>`<button class="pk" data-v="${i}" aria-label="${v[0]}"><i style="height:${v[1]/8849*100}%"></i><span>${v[0]}</span></button>`).join(''));
+function showV(i){$$('.pk').forEach((p,j)=>p.classList.toggle('on',i===j));const v=V[i];$('#info').innerHTML=`<h3>${v[0]}</h3><div><b>${f(v[1])} m</b><small>${ft(v[1])} ft</small></div><div><b>${v[2]}</b><small>First ascent</small></div><div><b>${f(v[3])} m</b><small>Prominence</small></div><div style="grid-column:1/-1"><span class="badge">${v[1]>=8000?'Inside the Death Zone: '+f(v[1]-8000)+' m above the line':'Below the Death Zone: '+f(8000-v[1])+' m under the line'}</span> <button class="sv" data-n="${v[0]}" data-m="${v[1]}" data-r="Peak scale" style="margin-left:8px"></button></div>`;sync()}
+$('#viz').onmouseover=e=>{const b=e.target.closest('.pk');if(b)showV(+b.dataset.v)};
+$('#viz').onclick=e=>{const b=e.target.closest('.pk');if(b)showV(+b.dataset.v)};
+
+/* ===== Geology tabs + accordion + log ===== */
+$('#gtabs').innerHTML=G.map((g,i)=>`<button class="tab${i?'':' on'}" data-g="${i}">${g[0]}</button>`).join('');
+const gp=i=>{const g=G[i];$$('#gtabs .tab').forEach((t,j)=>t.classList.toggle('on',i===j));$('#gpane').innerHTML=`<h3>${g[1]}</h3><p>${g[2]}</p><div class="zones">${g[3].map(z=>`<div>${z}</div>`).join('')}</div>`};
+$('#gtabs').onclick=e=>{const b=e.target.closest('.tab');if(b)gp(+b.dataset.g)};gp(0);
+$('#acc').innerHTML=A.map((a,i)=>`<button data-a="${i}">${a[0]}<span>+</span></button><div>${a[1]}</div>`).join('');
+$('#acc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.nextElementSibling,o=d.classList.toggle('o');b.lastChild.textContent=o?'−':'+'};
+$('#log').innerHTML=L.map(l=>`<div><b>${l[0]}</b><p>${l[1]}</p></div>`).join('');
+$('#fl').innerHTML=R.map((r,i)=>`<button data-open="${i}">${r.n}</button>`).join('');
+
+/* ===== Range modal ===== */
+function openR(i){cur=(i+R.length)%R.length;const r=R[cur];$('#mp').innerHTML=`<button class="x" data-close aria-label="Close">✕</button><span class="badge">${r.c.split(' · ')[0]} · ${f(r.len)} km long</span><h2>${r.n}</h2><p style="margin:10px 0"><b>${r.age}</b></p><p>${r.o}</p>${r.p.map(p=>`<div class="pc"><h3>${p[0]}</h3><table><tr><td>Height</td><td><b>${f(p[1])} m / ${ft(p[1])} ft</b></td></tr><tr><td>Coordinates</td><td>${p[2]}</td></tr><tr><td>First ascent</td><td>${p[3]}</td></tr><tr><td>Difficulty</td><td>${p[4]}</td></tr><tr><td>Key fact</td><td>${p[5]}</td></tr></table><button class="sv" data-n="${p[0]}" data-m="${p[1]}" data-r="${r.n}"></button></div>`).join('')}<div class="nx"><button class="btn ghost" data-open="${cur-1}">← Previous range</button><button class="btn" data-open="${cur+1}">Next Range →</button></div>`;$('#mov').classList.add('show');$('#mp').scrollTop=0;document.body.style.overflow='hidden';sync()}
+function drawWish(){$('#wp').innerHTML=`<button class="x" data-close aria-label="Close">✕</button><h2>My expedition list</h2>${wish.length?wish.map(w=>`<div class="wl"><div><b>${w.n}</b><br><small>${f(w.m)} m · ${w.r}</small></div><button class="sv on" data-rm="${w.n}">Remove</button></div>`).join(''):'<p style="margin-top:16px">Your list is empty. Open a range and choose “Add to my list” on a peak.</p>'}`}
+const closeAll=()=>{$$('.ov').forEach(o=>o.classList.remove('show'));document.body.style.overflow=''};
+/* ===== Global click delegation ===== */
+document.addEventListener('click',e=>{const t=e.target;let b;
+if(b=t.closest('[data-open]')){closeAll();openR(+b.dataset.open);return}
+if(t.closest('[data-close]')||t===$('#mov')||t===$('#wov')){closeAll();return}
+if(b=t.closest('.sv[data-n]')){toggle(b.dataset.n,+b.dataset.m,b.dataset.r);return}
+if(b=t.closest('[data-rm]')){wish=wish.filter(w=>w.n!==b.dataset.rm);save();sync();return}
+if(t.closest('#wishOpen,#fw')){closeAll();drawWish();$('#wov').classList.add('show');$('#links').classList.remove('open');return}
+if(t.closest('#ft,#topbtn,#top-logo')){e.preventDefault();scrollTo({top:0,behavior:'smooth'});return}
+if(t.closest('#burger')){$('#links').classList.toggle('open');return}
+if(t.closest('#links a'))$('#links').classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+showV(0);sync();
+</script>
+</body>
+</html>
